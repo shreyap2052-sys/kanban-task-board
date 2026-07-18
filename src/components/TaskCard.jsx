@@ -1,10 +1,10 @@
-function TaskCard() {
+function TaskCard({ task }) {
   return (
     <article className="task-card">
-      <h3>Learn React Basics</h3>
+      <h3>{task.text}</h3>
 
-      <span className="priority high">
-        High Priority
+      <span className={`priority ${task.priority.toLowerCase()}`}>
+        {task.priority} Priority
       </span>
     </article>
   );

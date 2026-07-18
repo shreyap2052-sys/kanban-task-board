@@ -1,16 +1,21 @@
 import TaskCard from "./TaskCard";
 
-function Column({ title }) {
+function Column({ title, tasks }) {
   return (
     <section className="column">
       <h2>{title}</h2>
 
-      {title === "To Do" ? (
-        <TaskCard />
-      ) : (
+      {tasks.length === 0 ? (
         <div className="empty-state">
           No tasks yet.
         </div>
+      ) : (
+        tasks.map((task) => (
+          <TaskCard
+            key={task.id}
+            task={task}
+          />
+        ))
       )}
     </section>
   );

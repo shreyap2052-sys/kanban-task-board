@@ -93,6 +93,14 @@ body {
   color: #dc2626;
 }
 
+.medium {
+  color: #d97706;
+}
+
+.low {
+  color: #15803d;
+}
+
 .empty-state {
   color: #888;
   text-align: center;

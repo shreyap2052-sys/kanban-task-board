@@ -84,6 +84,21 @@ body {
   margin-bottom: 10px;
 }
 
+.task-card button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #dc2626;
+  color: white;
+}
+
+.task-card button:hover {
+  background: #b91c1c;
+}
+
 .priority {
   font-size: 14px;
   font-weight: bold;
@@ -115,4 +130,22 @@ body {
   .add-task {
     flex-direction: column;
   }
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.task-actions button {
+  flex: 1;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: crimson;
+  color: white;
+  border: none;
 }

@@ -1,6 +1,12 @@
 import TaskCard from "./TaskCard";
 
-function Column({ title, tasks }) {
+function Column({
+  title,
+  tasks,
+  column,
+  handleDeleteTask,
+  handleMoveTask,
+}) {
   return (
     <section className="column">
       <h2>{title}</h2>
@@ -14,6 +20,9 @@ function Column({ title, tasks }) {
           <TaskCard
             key={task.id}
             task={task}
+            column={column}
+            handleDeleteTask={handleDeleteTask}
+            handleMoveTask={handleMoveTask}
           />
         ))
       )}

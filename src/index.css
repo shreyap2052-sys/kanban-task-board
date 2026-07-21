@@ -149,3 +149,20 @@ body {
   color: white;
   border: none;
 }
+
+.task-card input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.task-actions button {
+  flex: 1;
+}

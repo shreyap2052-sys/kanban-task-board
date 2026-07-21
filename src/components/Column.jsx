@@ -6,6 +6,11 @@ function Column({
   column,
   handleDeleteTask,
   handleMoveTask,
+  editingTaskId,
+  editedText,
+  setEditedText,
+  handleStartEdit,
+  handleSaveEdit,
 }) {
   return (
     <section className="column">
@@ -23,6 +28,11 @@ function Column({
             column={column}
             handleDeleteTask={handleDeleteTask}
             handleMoveTask={handleMoveTask}
+            editingTaskId={editingTaskId}
+            editedText={editedText}
+            setEditedText={setEditedText}
+            handleStartEdit={handleStartEdit}
+            handleSaveEdit={handleSaveEdit}
           />
         ))
       )}

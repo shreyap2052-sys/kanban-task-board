@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import AddTask from "./components/AddTask";
 import Column from "./components/Column";
@@ -10,6 +10,32 @@ function App() {
   const [todoTasks, setTodoTasks] = useState([]);
   const [progressTasks, setProgressTasks] = useState([]);
   const [doneTasks, setDoneTasks] = useState([]);
+
+  const [editingTaskId, setEditingTaskId] = useState(null);
+  const [editedText, setEditedText] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+  const savedBoard = localStorage.getItem("kanbanBoard");
+
+  if (savedBoard) {
+    const board = JSON.parse(savedBoard);
+
+    setTodoTasks(board.todoTasks || []);
+    setProgressTasks(board.progressTasks || []);
+    setDoneTasks(board.doneTasks || []);
+  }
+}, []);
+
+useEffect(() => {
+  const board = {
+    todoTasks,
+    progressTasks,
+    doneTasks,
+  };
+
+  localStorage.setItem("kanbanBoard", JSON.stringify(board));
+}, [todoTasks, progressTasks, doneTasks]);
 
   function handleAddTask() {
     const trimmedTask = taskText.trim();
@@ -68,9 +94,62 @@ function App() {
   }
 }
 
+  function handleStartEdit(task) {
+  setEditingTaskId(task.id);
+  setEditedText(task.text);
+}
+
+ function handleSaveEdit() {
+  if (editedText.trim() === "") return;
+
+  setTodoTasks(
+    todoTasks.map((task) =>
+      task.id === editingTaskId
+        ? { ...task, text: editedText }
+        : task
+    )
+  );
+
+  setProgressTasks(
+    progressTasks.map((task) =>
+      task.id === editingTaskId
+        ? { ...task, text: editedText }
+        : task
+    )
+  );
+
+  setDoneTasks(
+    doneTasks.map((task) =>
+      task.id === editingTaskId
+        ? { ...task, text: editedText }
+        : task
+    )
+  );
+
+  setEditingTaskId(null);
+  setEditedText("");
+}
+
+const filteredTodo = todoTasks.filter((task) =>
+  task.text.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+const filteredProgress = progressTasks.filter((task) =>
+  task.text.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+const filteredDone = doneTasks.filter((task) =>
+  task.text.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+
   return (
     <>
-      <Header />
+      <Header 
+      searchTerm={searchTerm}
+      setSearchTerm={setSearchTerm}
+      
+      />
 
       <AddTask
         taskText={taskText}
@@ -83,26 +162,41 @@ function App() {
       <main className="board">
         <Column
           title="To Do"
-          tasks={todoTasks}
+          tasks={filteredTodo}
           column="todo"
           handleDeleteTask={handleDeleteTask}
           handleMoveTask={handleMoveTask}
+          editingTaskId={editingTaskId}
+          editedText={editedText}
+          setEditedText={setEditedText}
+          handleStartEdit={handleStartEdit}
+          handleSaveEdit={handleSaveEdit}
         />
 
         <Column
           title="In Progress"
-          tasks={progressTasks}
+          tasks={filteredProgress}
           column="progress"
           handleDeleteTask={handleDeleteTask}
           handleMoveTask={handleMoveTask}
+          editingTaskId={editingTaskId}
+          editedText={editedText}
+          setEditedText={setEditedText}
+          handleStartEdit={handleStartEdit}
+          handleSaveEdit={handleSaveEdit}
         />
 
         <Column
           title="Done"
-          tasks={doneTasks}
+          tasks={filteredDone}
           column="done"
           handleDeleteTask={handleDeleteTask}
           handleMoveTask={handleMoveTask}
+          editingTaskId={editingTaskId}
+          editedText={editedText}
+          setEditedText={setEditedText}
+          handleStartEdit={handleStartEdit}
+          handleSaveEdit={handleSaveEdit}
         />
       </main>
     </>

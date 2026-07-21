@@ -3,35 +3,62 @@ function TaskCard({
   column,
   handleDeleteTask,
   handleMoveTask,
+  editingTaskId,
+  editedText,
+  setEditedText,
+  handleStartEdit,
+  handleSaveEdit,
 }) {
+  const isEditing = editingTaskId === task.id;
+
   return (
     <article className="task-card">
-      <h3>{task.text}</h3>
+      {isEditing ? (
+        <>
+          <input
+            type="text"
+            value={editedText}
+            onChange={(e) => setEditedText(e.target.value)}
+          />
 
-      <span className={`priority ${task.priority.toLowerCase()}`}>
-        {task.priority} Priority
-      </span>
-
-      <div className="task-actions">
-        {column !== "todo" && (
-          <button onClick={() => handleMoveTask(task, column, "left")}>
-            ←
+          <button onClick={handleSaveEdit}>
+            Save
           </button>
-        )}
+        </>
+      ) : (
+        <>
+          <h3>{task.text}</h3>
 
-        {column !== "done" && (
-          <button onClick={() => handleMoveTask(task, column, "right")}>
-            →
-          </button>
-        )}
+          <span className={`priority ${task.priority.toLowerCase()}`}>
+            {task.priority} Priority
+          </span>
 
-        <button
-          className="delete-btn"
-          onClick={() => handleDeleteTask(task.id, column)}
-        >
-          Delete
-        </button>
-      </div>
+          <div className="task-actions">
+            {column !== "todo" && (
+              <button onClick={() => handleMoveTask(task, column, "left")}>
+                ←
+              </button>
+            )}
+
+            {column !== "done" && (
+              <button onClick={() => handleMoveTask(task, column, "right")}>
+                →
+              </button>
+            )}
+
+            <button onClick={() => handleStartEdit(task)}>
+              Edit
+            </button>
+
+            <button
+              className="delete-btn"
+              onClick={() => handleDeleteTask(task.id, column)}
+            >
+              Delete
+            </button>
+          </div>
+        </>
+      )}
     </article>
   );
 }

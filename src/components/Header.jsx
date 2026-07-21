@@ -1,9 +1,14 @@
-function Header() {
+function Header({ searchTerm, setSearchTerm }) {
   return (
-    
     <header className="header">
       <h1>Kanban Task Board</h1>
-      <p>Organize your work efficiently</p>
+
+      <input
+        type="text"
+        placeholder="Search tasks..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
     </header>
   );
 }
